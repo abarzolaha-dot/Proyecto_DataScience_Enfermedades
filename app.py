@@ -92,17 +92,21 @@ st.plotly_chart(fig2, use_container_width=True)
 # VISUALIZACIÓN 4: HEATMAP
 # =========================
 
-st.subheader("Correlación entre variables")
+st.subheader("Mapa de correlación entre variables clínicas")
 
 corr = df.corr(numeric_only=True)
 
 fig3 = px.imshow(
     corr,
-    text_auto=".2f",
+    text_auto=True,
     color_continuous_scale="RdBu",
-    title="Mapa de correlaciones",
-    width=900,
-    height=700
+    aspect="auto",
+    title="Correlación de variables"
 )
 
-st.plotly_chart(fig3, use_container_width=False)
+fig3.update_layout(
+    width=1000,
+    height=800
+)
+
+st.plotly_chart(fig3, use_container_width=True)
