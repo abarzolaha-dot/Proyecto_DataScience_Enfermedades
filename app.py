@@ -98,9 +98,11 @@ corr = df.corr(numeric_only=True)
 
 fig3 = px.imshow(
     corr,
-    text_auto=True,
+    text_auto=".2f",
     color_continuous_scale="RdBu",
-    title="Mapa de correlaciones"
+    title="Mapa de correlaciones",
+    width=900,
+    height=700
 )
 
-st.plotly_chart(fig3, use_container_width=True)
+st.plotly_chart(fig3, use_container_width=False)
